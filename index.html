@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.className="js";try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>PMII UNJ – Pergerakan Mahasiswa Islam Indonesia</title>
+<script>
+(function(){var m=[];function show(){if(!document.body||document.getElementById("errbar")||!m.length)return;var d=document.createElement("div");d.id="errbar";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#c0392b;color:#fff;padding:12px 16px;font:14px system-ui,sans-serif";d.textContent="Ada salah tulis di bagian CONFIG (cek koma, tanda kutip, atau kurung yang kurang). Detail: "+m[0];document.body.appendChild(d)}
+window.addEventListener("error",function(e){m.push(e.message);show()});document.addEventListener("DOMContentLoaded",show)})();
+</script>
+<script>
+/* ============================================================
+   BLOK EDIT: pengurus cukup ganti isi di bagian ini saja.
+   Jangan hapus tanda kutip ("), koma (,), atau kurung [ ] { }.
+   ============================================================ */
+const CONFIG = {
+  /* PANDUAN MENAMBAH DATA SENDIRI
+     Daftar (pengurus, KOPRI, kegiatan, prestasi, cuplikan, dokumentasi, agenda) bisa ditambah tanpa mengubah kode lain:
+     1. Salin SATU baris yang diawali { dan diakhiri }.
+     2. Tempel tepat di bawahnya, lalu ganti isinya.
+     3. Pastikan ada koma di akhir semua baris, kecuali baris paling bawah.
+     Foto: isi foto: "foto/nama-file.jpg" (file ditaruh di folder foto). Kosong = tampil kotak foto kosong.
+     Kalau halaman error, akan muncul pita merah di bawah layar. Biasanya karena koma atau tanda kutip kurang. */
+  // Nomor WhatsApp sekretariat, format 62 tanpa 0 dan tanpa +. Contoh: "6281234567890"
+  whatsapp: "6289528031786",
+  pesanWA: "Halo kak, saya mau gabung PMII.",
+  // Tujuan PMII (nasional) dan visi komisariat. Silakan sesuaikan visi dengan periode kepengurusan.
+  tujuan: "Terbentuknya pribadi muslim Indonesia yang bertakwa, berbudi luhur, berilmu, cakap, dan bertanggung jawab, serta berkomitmen pada cita-cita kemerdekaan Indonesia.",
+  visi: "Mewujudkan Komisariat PMII UNJ yang progresif, inklusif, dan berdaya guna melalui penguatan kaderisasi, intelektualitas, serta gerakan yang responsif terhadap kebutuhan mahasiswa dan masyarakat.",
+  // Dokumen unduhan. Isi link dengan alamat file (misalnya link Google Drive). Kosongkan jika belum ada.
+  unduhan: [
+    { judul: "AD/ART PMII", ket: "Anggaran Dasar dan Anggaran Rumah Tangga", link: "https://drive.google.com/drive/folders/1VGqIUdSMf5vrkNHP8kH3abHm2j8izxCW?usp=sharing" },
+    { judul: "Situs PB PMII", ket: "Tautan situs resmi PB PMII", link: "https://pmii.id/" },
+    { judul: "Pendaftaran PKD", ket: "Segera hadir", link: "" }
+  ],
+  // Media sosial. Kosongkan alamat jika belum ada.
+  sosial: [
+    { nama: "Instagram", link: "https://www.instagram.com/pmiiunj?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" },
+    { nama: "YouTube", link: "https://youtube.com/@komisariatpmiiunj9424?si=6vxIiRjBy6AVVZN-" }
+  ],
+  kontak: {
+    alamat: "Kampus Universitas Negeri Jakarta, Rawamangun, Jakarta Timur",
+    instagram: "@pmii_unj",
+    email: "komisariatpmiiunj@gmail.com"
+  },
+  // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+  // Program kegiatan (panel Kegiatan, di atas agenda).
+  // TAMBAH DATA: salin satu baris { ... } lalu tempel di bawahnya.
+  kegiatan: [
+    { judul: "Kaderisasi", ket: "Mapaba, PKD, dan pelatihan untuk pengembangan kader." },
+    { judul: "Diskusi & Kajian", ket: "Forum rutin membahas isu keislaman, sosial, dan kebangsaan." },
+    { judul: "Pengabdian", ket: "Kegiatan sosial dan advokasi untuk masyarakat sekitar." },
+    { judul: "Literasi", ket: "Bedah buku, kelas menulis, dan penerbitan karya kader." }
+  ],
+  agenda: [
+    { tgl: "00", bln: "BLN", judul: "Masa Penerimaan Anggota Baru (Mapaba)", ket: "Lokasi dan waktu menyusul" },
+    { tgl: "00", bln: "BLN", judul: "Diskusi Rutin Mingguan", ket: "Terbuka untuk umum" },
+    { tgl: "00", bln: "BLN", judul: "Kajian Keislaman & Kebangsaan", ket: "Lokasi dan waktu menyusul" }
+  ],
+  // Sambutan ketua komisariat (beranda). Ganti teks, nama, dan foto.
+  sambutan: {
+    nama: "Fawwaz Agsya Maulana", jabatan: "Ketua Komisariat PMII UNJ, Periode 2026/2027", foto: "Foto_E_1X1.jpg",
+    teks: "Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di situs PMII Komisariat UNJ. PMII Universitas Negeri Jakarta merupakan ruang bagi kader untuk belajar, bertumbuh, dan mengambil peran. Kami percaya bahwa organisasi bukan hanya tempat untuk berproses secara personal, tetapi juga ruang untuk membangun kesadaran dan kepedulian terhadap lingkungan serta masyarakat. Melalui PMII UNJ, kami terus berupaya merawat semangat kaderisasi dan pergerakan agar tetap relevan dengan tantangan zaman. Harapannya, setiap kader tidak hanya tumbuh sebagai individu yang memiliki kapasitas, tetapi juga memiliki keberanian untuk berpikir, bersikap, dan memberikan kontribusi."
+  },
+  // Angka ringkas di beranda (otomatis menghitung naik). Tulis angka dengan tanda + jika perlu, misalnya "50+".
+  statistik: [
+    { angka: "50+", label: "Kader" },
+    { angka: "20+", label: "Acara" },
+    { angka: "5", label: "Kegiatan Kaderisasi" }
+  ],
+  // Cuplikan gambar kegiatan di beranda (3 kolom).
+  // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+  cuplikan: [
+    { judul: "Future Leaders Fellowship Program", foto: "FLF.jpeg" },
+    { judul: "Pelatihan Kader Dasar", foto: "IMG_1363.jpg" },
+    { judul: "Kumpul Diskusi", foto: "1kumpul.jpeg" }
+  ],
+  // Daftar rayon di bawah komisariat. Tambah/hapus baris sesuai kebutuhan.
+  // Klik kartu rayon di beranda membuka panel tersembunyi berisi profil rayon itu.
+  // Isi profil, berdiri, ketua, instagram, foto untuk tiap rayon. Rayon baru yang ditambah otomatis dapat panelnya sendiri.
+  // LOGO RAYON: isi "logo" dengan alamat gambar, misalnya "logo-rayon/daksinapati.png". Kosong = tampil kotak ＋.
+  rayon: [
+    { nama: "Rayon Ekonomi", ket: "FEB", logo: "Logoeb.jpg",
+      profil: "Isi profil singkat rayon ini: sejarah berdiri, ciri khas, dan kegiatan utamanya.", berdiri: "2019", ketua: "Mohammad Rifqi Ardhilah", instagram: "pmiifeb_unj", foto: "" },
+    { nama: "Rayon Daksinapati", ket: "FPsi, FIP, FMIPA", logo: "Logo Rayon Daksinapati.png",
+      profil: "Rayon Daksinapati merupakan salah satu rayon yang ada di lingkup Komisariat PMII UNJ yang menaungi Fakultas Ilmu Pendidikan, Fakultas Matematika & Ilmu Pengetahuan Alam, dan Fakultas Psikologi.", berdiri: "2019", ketua: "Cincia Saskiana", instagram: "pr.daksinapati_pmiiunj", foto: "keg.jpg" },
+    { nama: "Rayon Pemuda", ket: "FIKK, FT, FBS", logo: "Logopemu.jpg",
+      profil: "Isi profil singkat rayon ini: sejarah berdiri, ciri khas, dan kegiatan utamanya.", berdiri: "2019", ketua: "Marsallyna", instagram: "pemuda_pmiiunj", foto: "" },
+    { nama: "Rayon Rawamangun", ket: "FISH", logo: "logoraw.png",
+      profil: "Isi profil singkat rayon ini: sejarah berdiri, ciri khas, dan kegiatan utamanya.", berdiri: "2019", ketua: "Romy Nirwana", instagram: "rawamangun.pmiiunj", foto: "" }
+  ],
+  // Kader berprestasi (panel Prestasi). Tambah baris sesuai kebutuhan.
+  // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+  prestasi: [
+    { nama: "Nadila Zaskia Wahdah", prestasi: "Juara 2 Proposal Bisnis IYEFEST x BEM FIP UNESA", tahun: "2026", foto: "pres1.png" },
+    { nama: "Raisya Fi'Aunilah", prestasi: "Duta Pesona Indonesia", tahun: "2026", foto: "pres2.png" },
+    { nama: "Rahma Alya", prestasi: "Duta Pesona Indonesia Provinsi Lampung (Pesisir Barat) Batch 8", tahun: "2026", foto: "pres3.png" },
+    { nama: "Saripudin", prestasi: "Duta Pesona Indonesia Provinsi Lampung (Pesisir Barat) Batch 8", tahun: "2026", foto: "pres3.png" }
+  ],
+  // Sejarah (panel Tentang). Teks PMII nasional sudah diisi; sejarah komisariat UNJ isi sendiri.
+  sejarah: {
+    pengantar: [
+      "PMII lahir dari kebutuhan mahasiswa nahdliyin akan wadah gerakan dan kaderisasi tingkat nasional. Sebelum PMII berdiri, sudah ada berbagai organisasi mahasiswa NU di sejumlah kota, tetapi belum ada satu organisasi yang menyatukan mereka di seluruh Indonesia.",
+      "Gagasan itu menguat dalam Konferensi Besar IPNU di Kaliurang, Yogyakarta, pada Maret 1960. Dari sana disepakati perlunya organisasi mahasiswa nahdliyin, lalu tiga belas sponsor pendiri dari berbagai kota menggelar musyawarah di Surabaya pada 14 sampai 16 April 1960. Hasilnya, nama Pergerakan Mahasiswa Islam Indonesia disepakati dan peraturan dasar disusun.",
+      "Pada 17 April 1960 (21 Syawal 1379 H), PMII dinyatakan resmi berdiri, dengan Mahbub Djunaidi, jurnalis dan esais dari Jakarta, sebagai ketua pertama. Sejak itu, tanggal 17 April diperingati sebagai hari lahir PMII.",
+      "Pada 14 Juli 1972, lewat Deklarasi Murnajati di Lawang, Malang, PMII menyatakan diri independen dan tidak terikat secara struktural pada organisasi atau partai politik mana pun. Keputusan ini sempat menimbulkan perdebatan di tubuh organisasi dan terus menjadi bahan diskusi kader hingga kini. Sampai sekarang PMII tetap berlandaskan Islam Ahlussunnah wal Jamaah dan menjalankan fungsi gerakan serta kaderisasi."
+    ],
+    linimasa: [
+      { tahun: "Maret 1960", judul: "Konferensi Besar IPNU", ket: "Kaliurang, Yogyakarta. Disepakati perlunya organisasi mahasiswa nahdliyin." },
+      { tahun: "14–16 April 1960", judul: "Musyawarah mahasiswa NU", ket: "Surabaya. Nama PMII disepakati dan peraturan dasar disusun." },
+      { tahun: "17 April 1960", judul: "PMII berdiri", ket: "Mahbub Djunaidi menjadi ketua pertama." },
+      { tahun: "14 Juli 1972", judul: "Deklarasi Murnajati", ket: "Lawang, Malang. PMII menyatakan independen." },
+      { tahun: "2024", judul: "Kongres PMII di Palembang", ket: "Tercatat sebagai kongres ke-21 sejak PMII berdiri." }
+    ],
+    komisariat: "Masih dalam tahap heuristik"
+  },
+  // KOPRI (Korps PMII Putri). Ganti teks, pengurus, dan program sesuai kondisi komisariat.
+  kopri: {
+    pengantar: "KOPRI (Korps PMII Putri) adalah wadah kader putri PMII untuk belajar, berproses, dan memimpin. Di PMII Komisariat UNJ, KOPRI menjadi ruang bagi kader perempuan untuk mengembangkan kapasitas, memperkuat solidaritas, dan menyuarakan isu-isu yang dekat dengan perempuan dan masyarakat.",
+    fokus: [
+      { judul: "Kepemimpinan", ket: "Melatih kader putri berani tampil, berorganisasi, dan mengambil peran." },
+      { judul: "Keilmuan", ket: "Diskusi, kajian, dan penulisan dengan sudut pandang keislaman dan keindonesiaan." },
+      { judul: "Advokasi & Sosial", ket: "Peduli isu perempuan dan anak lewat edukasi dan aksi nyata." }
+    ],
+    // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+    pengurus: [
+      { nama: "Nabila Zahra", jabatan: "Ketua KOPRI", foto: "Bilzah_1x1.jpg" },
+      { nama: "Arzaluna Retno Hanifa", jabatan: "Sekretaris", foto: "Azaluna_1x1.jpg" },
+      { nama: "Silvia Nurul Atqiya", jabatan: "Bendahara", foto: "Selvia_1x1.jpg" },
+      { nama: "Siti Jaojah", jabatan: "Biro Media", foto: "Siti_Jaojah_1x1.jpg" },
+      { nama: "Umi Karimah", jabatan: "Biro Kewirausahaan", foto: "Umi_1x1.jpg" },
+      { nama: "Lantun Aksa Gusti", jabatan: "Biro Kaderisasi", foto: "Lantun_1x1.jpg" }
+    ],
+    // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+    kegiatan: [
+      { judul: "Kajian Rutin KOPRI", ket: "Isi jadwal dan tempat.", foto: "" },
+      { judul: "Pelatihan Kepemimpinan Putri", ket: "Isi jadwal dan tempat.", foto: "" }
+    ],
+    foto: ""
+  },
+  // KOLOM FOTO: isi "foto" dengan alamat gambar. Selama kosong (""), yang tampil kotak foto kosong.
+  // - Di hosting sendiri (GitHub Pages dll): taruh gambar di folder, isi misalnya "foto/ketua.jpg".
+  // - Di halaman Claude ini: gambar harus ditanam di file, kirim fotonya ke Claude.
+  fotoTentang: "bph.jpeg",
+  // Contoh nama/jabatan, ganti dengan pengurus asli.
+  // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+  pengurus: [
+    { nama: "Fawwaz Agsya Maulana", jabatan: "Ketua Komisariat", foto: "Foto_E_1X1.jpg" },
+    { nama: "Adzkiya Nur Fatihirohman", jabatan: "Sekretaris", foto: "kiya.jpg" },
+    { nama: "Afifah Nur Zakiah", jabatan: "Bendahara", foto: "ipeh.jpg" },
+    { nama: "Priyo Arif Wicaksono", jabatan: "Wakil Ketua I bidang Internal", foto: "priyo.jpg" },
+    { nama: "Maulid Maulana", jabatan: "Wakil Ketua II bidang Eksternal", foto: "" },
+    { nama: "Tubagus Muhammad Mutashim", jabatan: "Wakil Ketua III bidang Keagamaan", foto: "tasim.jpg" },
+    { nama: "Randi Fathurrahman", jabatan: "Biro Kaderisasi", foto: "randi.jpg" },
+    { nama: "Zaidan", jabatan: "Biro Media dan Informasi", foto: "" },
+    { nama: "Abdul Setiawan", jabatan: "Biro Keagamaan", foto: "abdul.jpg" },
+    { nama: "Darel Aizidhan Nur Shavero", jabatan: "Biro Keolahragaan", foto: "" }
+  ],
+  // Dokumentasi kegiatan (panel Kegiatan). Tambah/hapus baris sesuai kebutuhan.
+  // TAMBAH DATA: salin satu baris { ... } di bawah, tempel tepat di bawahnya, beri koma di antara baris. Baris paling bawah tanpa koma.
+  dokumentasi: [
+    { judul: "Mapaba Rayon Pemuda", ket: "Keterangan singkat kegiatan.", foto: "mapaba26pemuda.webp" },
+    { judul: "Olahraga Bersama", ket: "Keterangan singkat kegiatan.", foto: "olahra.jpeg" },
+    { judul: "Rapat Tahunan Komisariat dan Rayon", ket: "Keterangan singkat kegiatan.", foto: "rtk.jpeg" },
+    { judul: "Mapaba Rayon Daksinapati dan Diskusi Publik", ket: "Keterangan singkat kegiatan.", foto: "keg.jpg" },
+    { judul: "Kegiatan 5", ket: "Keterangan singkat kegiatan.", foto: "" },
+    { judul: "Kegiatan 6", ket: "Keterangan singkat kegiatan.", foto: "" }
+  ]
+};
+</script>
+
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ffffff;--surface:#f2f6fc;--text:#0f1f3d;--muted:#4a5a78;
+  --blue:#1475b8;--blue-dark:#1d2a6e;--sky:#1a93e0;--yellow:#ffe600;--border:#d6e0f0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b1426;--surface:#12203a;--text:#eaf0fb;--muted:#a6b4cf;
+    --blue:#5bb4f0;--blue-dark:#1d2a6e;--sky:#1a93e0;--yellow:#ffe600;--border:#223455;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1426;--surface:#12203a;--text:#eaf0fb;--muted:#a6b4cf;
+  --blue:#5bb4f0;--blue-dark:#1d2a6e;--sky:#1a93e0;--yellow:#ffe600;--border:#223455;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue-dark);z-index:10}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--blue-dark);color:#fff;z-index:11}
+nav{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.brand img{height:38px;width:auto}
+.brand span{color:var(--yellow)}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:.92rem;overflow-x:auto}
+nav ul a{opacity:.9;white-space:nowrap}
+nav ul a:hover{color:var(--yellow);opacity:1}
+.hero{background:linear-gradient(135deg,var(--blue-dark),var(--sky));color:#fff;padding:72px 0 80px;text-align:center}
+.hero-logo{height:130px;width:auto;margin-bottom:14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.badge{display:inline-block;background:var(--yellow);color:#1a1a1a;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 12px;line-height:1.15}
+.hero p{max-width:620px;margin:0 auto 28px;opacity:.92}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:700;background:var(--yellow);color:#1a1a1a}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff;padding:10px 24px}
+section{padding:60px 0}
+section.alt{background:var(--surface)}
+h2{font-size:1.7rem;margin:0 0 6px}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--yellow);border-radius:4px;margin-top:8px}
+.lead{color:var(--muted);max-width:680px;margin:14px 0 28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px}
+section.alt .card{background:var(--bg)}
+.card h3{margin:0 0 6px;color:var(--blue)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.num{font-size:1.8rem;font-weight:800;color:var(--yellow)}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.agenda li{display:flex;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+.date{min-width:64px;text-align:center;background:var(--blue-dark);color:#fff;border-radius:10px;padding:6px 0;font-weight:700;line-height:1.2}
+.date small{display:block;color:var(--yellow);font-weight:600}
+.contact p{margin:4px 0;color:var(--muted)}
+.contact b{color:var(--text)}
+
+html.js .panel{display:none}
+html.js .panel.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main{min-height:70vh}
+section.panel{min-height:60vh}
+nav ul a.active{color:var(--yellow);opacity:1;font-weight:700}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;padding:4px 8px;line-height:1}
+@media (max-width:720px){
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;gap:0;background:var(--blue-dark);padding:6px 20px 14px;border-top:1px solid #ffffff26}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:11px 0;font-size:1rem}
+  nav{position:relative}
+}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--blue-dark);color:var(--yellow);font-weight:800;font-size:1.4rem;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.ph{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,var(--blue-dark),var(--sky));color:#fff;display:flex;align-items:flex-end;padding:12px;font-weight:700}
+.dl{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:10px;background:var(--yellow);color:#1a1a1a;font-weight:700;font-size:.9rem}
+.dl.off{background:var(--border);color:var(--muted)}
+footer a{color:var(--yellow);margin:0 8px}
+.ph{position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:relative;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ph.empty{background:var(--surface,var(--card));border:2px dashed var(--border);color:var(--muted);align-items:center;justify-content:center;flex-direction:column;text-align:center;font-weight:600}
+.ph.empty small{font-weight:400}
+.ph.wide{aspect-ratio:16/6;margin-bottom:16px}
+img.avatar{object-fit:cover;background:none}
+.sambut{display:grid;gap:20px;grid-template-columns:160px 1fr;align-items:center}
+.ph.sq{aspect-ratio:1}
+.quote{margin:0 0 12px;font-size:1.05rem;line-height:1.7}
+.stat{text-align:center}.stat b{display:block;font-size:2.6rem;color:var(--blue);line-height:1.1}.stat span{color:var(--muted)}
+@media (max-width:600px){.sambut{grid-template-columns:1fr}.ph.sq{max-width:180px}}
+.tl{list-style:none;margin:20px 0 0;padding:0 0 0 22px;border-left:3px solid var(--yellow)}
+.tl li{position:relative;padding:0 0 22px 18px}
+.tl li::before{content:"";position:absolute;left:-31px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--sky);border:3px solid var(--bg)}
+.tl small{color:var(--blue);font-weight:700}
+.tl b{display:block}
+.tl span{color:var(--muted);font-size:.93rem}
+.rayon-logo{width:76px;height:76px;object-fit:contain;display:block;margin-bottom:12px}
+.rayon-logo.empty{border:2px dashed var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.6rem}
+#rayon-list{grid-template-columns:repeat(4,1fr)}
+#rayon-list .card{text-align:center}
+#rayon-list .rayon-logo{margin:0 auto 12px}
+@media (max-width:900px){#rayon-list{grid-template-columns:repeat(2,1fr)}}
+.pframe{width:100%;aspect-ratio:1/1;border-radius:12px;background:var(--blue-dark);color:var(--yellow);font-weight:800;font-size:2.4rem;display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden;border:2px solid var(--border)}
+.pframe img{width:100%;height:100%;object-fit:cover;display:block}
+nav ul{margin-left:auto}
+nav{gap:12px}
+.theme-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-size:1.1rem;cursor:pointer;line-height:1;padding:0}
+.theme-btn:hover{border-color:var(--yellow)}
+@media (max-width:720px){.menu-btn{margin-left:auto}nav ul{margin-left:0}}
+.rcard{display:block;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.rcard:hover{transform:translateY(-3px);border-color:var(--sky)}
+.rcard .more{display:inline-block;margin-top:10px;color:var(--blue);font-weight:700;font-size:.88rem}
+.back{display:inline-block;margin-bottom:18px;color:var(--blue);font-weight:700}
+.rhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.rhead .rayon-logo{margin:0;width:96px;height:96px}
+.rhead h2{margin:0}
+.wa{background:#25d366;color:#0b2e17}
+footer{background:var(--blue-dark);color:#fff;text-align:center;padding:24px 20px;font-size:.88rem}
+footer span{color:var(--yellow)}
+@media (prefers-reduced-motion: no-preference){
+  #cuplikan .ph{transition:transform .25s ease,outline-color .25s ease}
+  #cuplikan .ph img{transition:transform .4s ease}
+}
+#cuplikan .ph{outline:3px solid transparent;outline-offset:-3px}
+#cuplikan .ph:hover,#cuplikan .ph:active{transform:scale(.97);outline-color:var(--yellow)}
+#cuplikan .ph:hover img,#cuplikan .ph:active img{transform:scale(1.08)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#beranda"><img src="Logo PMII.png" alt="Logo PMII"><span style="color:#fff">PMII <span>UNJ</span></span></a>
+      <button class="menu-btn" id="mb" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <ul id="menu">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#pengurus">Pengurus</a></li>
+        <li><a href="#kopri">KOPRI</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+        <li><a href="#kegiatan">Kegiatan</a></li>
+        <li><a href="#unduhan">Unduhan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+      <button class="theme-btn" id="tb" type="button"></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="panel" id="beranda"><div class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="Copy of PMII UNJ.png" alt="Logo PMII">
+      <h1>PMII Komisariat UNJ</h1>
+      <p>Pergerakan Mahasiswa Islam Indonesia: wadah kaderisasi mahasiswa yang berpikir kritis, berakhlak, dan berpihak pada kemaslahatan.</p>
+      <div class="btns"><a class="btn" href="#tentang">Yuk Kenalan</a></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <h2>Sambutan Ketua</h2>
+      <div class="card" style="margin-top:20px" id="sambut"></div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <h2>Nilai Organisasi</h2>
+      <p class="lead">Tiga pijakan yang menjadi arah gerak setiap kader.</p>
+      <div class="grid">
+        <div class="card"><h3>Dzikir</h3><p>Kedalaman spiritual dan kedekatan kepada Allah.</p></div>
+        <div class="card"><h3>Fikir</h3><p>Ketajaman intelektual dan nalar kritis.</p></div>
+        <div class="card"><h3>Amal Sholeh</h3><p>Aksi nyata yang bermanfaat bagi sesama.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="grid" id="stat-list"></div>
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap">
+      <h2>Cuplikan Kegiatan</h2>
+      <div class="grid" id="cuplikan" style="margin-top:20px"></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2 id="rayon-sec">Rayon</h2>
+      <p class="lead">Rayon-rayon di bawah naungan PMII Komisariat UNJ.</p>
+      <div class="grid" id="rayon-list"></div>
+    </div>
+  </section>
+  </div>
+
+  <section id="tentang" class="panel">
+    <div class="wrap">
+      <h2>Tentang Kami</h2>
+      <p class="lead">PMII adalah organisasi kemahasiswaan yang didirikan pada 17 April 1960 di Surabaya. Di UNJ, kami hadir sebagai ruang belajar, berdiskusi, dan bergerak bagi mahasiswa yang ingin tumbuh bersama dengan semangat keislaman, keindonesiaan, dan keilmuan.</p>
+      <div class="grid">
+        <div class="card"><div class="num">01</div><h3>Keislaman</h3><p>Berlandaskan paham Ahlussunnah wal Jamaah An-Nahdliyah.</p></div>
+        <div class="card"><div class="num">02</div><h3>Keindonesiaan</h3><p>Menjaga persatuan dan merawat keberagaman bangsa.</p></div>
+        <div class="card"><div class="num">03</div><h3>Keilmuan</h3><p>Membangun budaya baca, diskusi, dan riset di kampus.</p></div>
+      </div>
+      <div id="fotoTentang"></div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card"><h3>Tujuan PMII</h3><p id="tujuan"></p></div>
+        <div class="card"><h3>Visi Komisariat</h3><p id="visi"></p></div>
+      </div>
+      <div id="sejarah" style="margin-top:44px"></div>
+    </div>
+  </section>
+
+  <section id="kegiatan" class="panel">
+    <div class="wrap">
+      <h2>Kegiatan &amp; Agenda</h2>
+      <p class="lead">Beberapa program yang biasa kami jalankan.</p>
+      <div class="grid" id="kegiatan-list"></div>
+      <h3 style="margin:36px 0 12px">Agenda Terdekat</h3>
+      <ul class="agenda" id="agenda-list"></ul>
+      <h3 style="margin:44px 0 6px">Dokumentasi Kegiatan</h3>
+      <p class="lead" style="margin-top:6px">Rekaman momen kegiatan PMII UNJ beserta keterangan singkatnya.</p>
+      <div class="grid" id="dok-list"></div>
+    </div>
+  </section>
+
+  <section id="unduhan" class="panel">
+    <div class="wrap">
+      <h2>Unduhan</h2>
+      <p class="lead">Dokumen dan formulir yang bisa diunduh.</p>
+      <div class="grid" id="unduhan-list"></div>
+    </div>
+  </section>
+
+  <section id="kopri" class="panel">
+    <div class="wrap">
+      <h2>KOPRI</h2>
+      <p class="lead" id="kopri-intro"></p>
+      <div id="kopri-foto"></div>
+      <h3 style="margin:28px 0 12px">Fokus Program</h3>
+      <div class="grid" id="kopri-fokus"></div>
+      <h3 style="margin:36px 0 12px">Pengurus KOPRI</h3>
+      <div class="grid" id="kopri-pengurus"></div>
+      <h3 style="margin:36px 0 12px">Kegiatan KOPRI</h3>
+      <div class="grid" id="kopri-kegiatan"></div>
+    </div>
+  </section>
+
+  <section id="prestasi" class="panel">
+    <div class="wrap">
+      <h2>Kader Berprestasi</h2>
+      <p class="lead">Pencapaian kader PMII UNJ.</p>
+      <div class="grid" id="prestasi-list"></div>
+    </div>
+  </section>
+
+  <section id="pengurus" class="panel">
+    <div class="wrap">
+      <h2>Pengurus Komisariat</h2>
+      <p class="lead">Kader yang menjaga roda organisasi.</p>
+      <div class="grid" id="pengurus-list"></div>
+    </div>
+  </section>
+
+  <section id="kontak" class="panel">
+    <div class="wrap contact">
+      <h2>Kontak</h2>
+      <p class="lead">Mau gabung atau sekadar tanya-tanya? Hubungi kami.</p>
+      <div id="kontak-list"></div>
+      <p style="margin-top:16px"><a class="btn wa" id="waBtn" href="#kontak">Chat WhatsApp Sekretariat</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="sosial" style="margin:0 0 8px"></p>
+  <p>© 2026 PMII Komisariat UNJ · <span>Dzikir, Fikir, Amal Sholeh</span></p>
+</footer>
+<script>
+(function(){
+  var C=CONFIG,$=function(i){return document.getElementById(i)};
+  var esc=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var wa="https://wa.me/"+encodeURIComponent(C.whatsapp)+"?text="+encodeURIComponent(C.pesanWA);
+  $("waBtn").href=wa;
+  $("agenda-list").innerHTML=C.agenda.map(function(a){return '<li><div class="date">'+esc(a.tgl)+'<small>'+esc(a.bln)+'</small></div><div><b>'+esc(a.judul)+'</b><br><span style="color:var(--muted)">'+esc(a.ket)+'</span></div></li>'}).join("");
+  $("pengurus-list").innerHTML=C.pengurus.map(function(p){var i=String(p.nama||"").split(" ").slice(0,2).map(function(w){return w[0]||""}).join("").toUpperCase();return '<div class="card">'+'<div class="pframe">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nama)+'" loading="lazy">':esc(i))+'</div>'+'<h3>'+esc(p.nama)+'</h3><p>'+esc(p.jabatan)+'</p></div>'}).join("");
+  function pcard(foto,alt,judul,ket,hint){return '<div class="card" style="padding:0;overflow:hidden">'+(foto?'<div class="ph" style="border-radius:0"><img src="'+esc(foto)+'" alt="'+esc(alt)+'" loading="lazy"></div>':'<div class="ph empty" style="border-radius:0;border-width:0 0 2px"><span style="font-size:1.6rem">＋</span><small>'+hint+'</small></div>')+'<div style="padding:14px 16px"><h3>'+esc(judul)+'</h3><p>'+esc(ket)+'</p></div></div>'}
+  $("kegiatan-list").innerHTML=C.kegiatan.map(function(k){return '<div class="card"><h3>'+esc(k.judul)+'</h3><p>'+esc(k.ket)+'</p></div>'}).join("");
+  $("dok-list").innerHTML=C.dokumentasi.map(function(g){return pcard(g.foto,g.judul,g.judul,g.ket,"Foto kegiatan")}).join("");
+  $("fotoTentang").innerHTML=C.fotoTentang?'<div class="ph wide"><img src="'+esc(C.fotoTentang)+'" alt="Foto kegiatan PMII UNJ"></div>':'<div class="ph empty wide"><span style="font-size:1.6rem">＋</span><span>Kolom foto kosong</span><small>Foto kegiatan atau kepengurusan</small></div>';
+  $("tujuan").textContent=C.tujuan;$("visi").textContent=C.visi;
+  $("unduhan-list").innerHTML=C.unduhan.map(function(d){return '<div class="card"><h3>'+esc(d.judul)+'</h3><p>'+esc(d.ket)+'</p>'+(d.link?'<a class="dl" href="'+esc(d.link)+'" target="_blank" rel="noopener">Unduh</a>':'<span class="dl off">Segera hadir</span>')+'</div>'}).join("");
+  $("sosial").innerHTML=C.sosial.filter(function(x){return x.link}).map(function(x){return '<a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.nama)+'</a>'}).join("");
+  var slot=function(g){return g.foto?'<div class="ph"><img src="'+esc(g.foto)+'" alt="'+esc(g.judul)+'" loading="lazy"><span>'+esc(g.judul)+'</span></div>':'<div class="ph empty"><span style="font-size:1.6rem">＋</span><span>Kolom foto kosong</span><small>'+esc(g.judul)+'</small></div>'};
+  var S=C.sambutan;
+  $("sambut").innerHTML='<div class="sambut">'+(S.foto?'<div class="ph sq"><img src="'+esc(S.foto)+'" alt="'+esc(S.nama)+'"></div>':'<div class="ph empty sq"><span style="font-size:1.6rem">＋</span><small>Foto ketua</small></div>')+'<div><p class="quote">'+esc(S.teks)+'</p><b>'+esc(S.nama)+'</b><br><span style="color:var(--muted)">'+esc(S.jabatan)+'</span></div></div>';
+  $("stat-list").innerHTML=C.statistik.map(function(x){return '<div class="card stat"><b data-v="'+esc(x.angka)+'">'+esc(x.angka.replace(/^\d+/,"0"))+'</b><span>'+esc(x.label)+'</span></div>'}).join("");
+  function count(){
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    [].forEach.call(document.querySelectorAll("#stat-list b"),function(el){
+      var v=el.getAttribute("data-v"),m=/^(\d+)(.*)$/.exec(v);if(!m)return;
+      var to=+m[1],suf=m[2];if(reduce){el.textContent=v;return}
+      var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(performance.now());
+    });
+  }
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)count()})},{threshold:.4}).observe($("stat-list"))}else{count()}
+  $("cuplikan").innerHTML=C.cuplikan.map(slot).join("");
+  function rid(r){return r.id||("rayon-"+String(r.nama||"").toLowerCase().replace(/^rayon\s+/,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))}
+  function rlogo(r){return r.logo?'<img class="rayon-logo" src="'+esc(r.logo)+'" alt="Logo '+esc(r.nama)+'" loading="lazy">':'<div class="rayon-logo empty">＋</div>'}
+  $("rayon-list").innerHTML=C.rayon.map(function(r){return '<a class="card rcard" href="#'+esc(rid(r))+'">'+rlogo(r)+'<h3>'+esc(r.nama)+'</h3><p>'+esc(r.ket)+'</p><span class="more">Lihat profil →</span></a>'}).join("");
+  var mainEl=document.querySelector("main");
+  C.rayon.forEach(function(r){
+    var sec=document.createElement("section");sec.id=rid(r);sec.className="panel";
+    var info=[["Berdiri",r.berdiri],["Ketua Rayon",r.ketua],["Instagram",r.instagram]].map(function(x){return '<div class="card"><h3>'+x[0]+'</h3><p>'+esc(x[1]||"-")+'</p></div>'}).join("");
+    var foto=r.foto?'<div class="ph wide" style="margin-top:20px"><img src="'+esc(r.foto)+'" alt="Kegiatan '+esc(r.nama)+'" loading="lazy"></div>':'<div class="ph empty wide" style="margin-top:20px"><span style="font-size:1.6rem">＋</span><span>Kolom foto kosong</span><small>Foto kegiatan rayon</small></div>';
+    sec.innerHTML='<div class="wrap"><a class="back" href="#beranda">← Kembali ke Beranda</a><div class="rhead">'+rlogo(r)+'<div><h2>'+esc(r.nama)+'</h2><p class="lead" style="margin:10px 0 0">'+esc(r.ket)+'</p></div></div>'+foto+'<div class="card" style="margin-top:20px"><h3>Profil Singkat</h3><p>'+esc(r.profil||"")+'</p></div><div class="grid" style="margin-top:16px">'+info+'</div></div>';
+    mainEl.appendChild(sec);
+  });
+  $("prestasi-list").innerHTML=C.prestasi.map(function(x){return '<div class="card" style="padding:0;overflow:hidden">'+(x.foto?'<div class="ph" style="border-radius:0"><img src="'+esc(x.foto)+'" alt="'+esc(x.nama)+'" loading="lazy"></div>':'<div class="ph empty" style="border-radius:0;border-width:0 0 2px"><span style="font-size:1.6rem">＋</span><small>Foto kader</small></div>')+'<div style="padding:16px"><h3>'+esc(x.nama)+'</h3><p>'+esc(x.prestasi)+'</p><p style="margin-top:4px"><b>'+esc(x.tahun)+'</b></p></div></div>'}).join("");
+  var H=C.sejarah;
+  $("sejarah").innerHTML='<h2>Sejarah PMII</h2><div style="margin-top:20px;max-width:760px">'+H.pengantar.map(function(t){return '<p style="margin:0 0 14px">'+esc(t)+'</p>'}).join("")+'</div><ul class="tl">'+H.linimasa.map(function(x){return '<li><small>'+esc(x.tahun)+'</small><b>'+esc(x.judul)+'</b><span>'+esc(x.ket)+'</span></li>'}).join("")+'</ul><div class="card" style="margin-top:8px"><h3>Sejarah PMII Komisariat UNJ</h3><p>'+esc(H.komisariat)+'</p></div>';
+  var K=C.kopri;
+  $("kopri-intro").textContent=K.pengantar;
+  $("kopri-foto").innerHTML=K.foto?'<div class="ph wide"><img src="'+esc(K.foto)+'" alt="Kegiatan KOPRI"></div>':'<div class="ph empty wide"><span style="font-size:1.6rem">＋</span><span>Kolom foto kosong</span><small>Foto kegiatan KOPRI</small></div>';
+  $("kopri-fokus").innerHTML=K.fokus.map(function(f){return '<div class="card"><h3>'+esc(f.judul)+'</h3><p>'+esc(f.ket)+'</p></div>'}).join("");
+  $("kopri-pengurus").innerHTML=K.pengurus.map(function(p){var i=String(p.nama||"").split(" ").slice(0,2).map(function(w){return w[0]||""}).join("").toUpperCase();return '<div class="card">'+'<div class="pframe">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc(p.nama)+'" loading="lazy">':esc(i))+'</div>'+'<h3>'+esc(p.nama)+'</h3><p>'+esc(p.jabatan)+'</p></div>'}).join("");
+  $("kopri-kegiatan").innerHTML=K.kegiatan.map(function(g){return pcard(g.foto,g.judul,g.judul,g.ket,"Foto kegiatan KOPRI")}).join("");
+  var k=C.kontak;
+  $("kontak-list").innerHTML='<p><b>Sekretariat:</b> '+esc(k.alamat)+'</p><p><b>Instagram:</b> '+esc(k.instagram)+'</p><p><b>Email:</b> '+esc(k.email)+'</p>';
+  var root=document.documentElement,tb=$("tb");
+  function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
+  function paint(){var d=isDark();tb.textContent=d?"☀️":"🌙";tb.setAttribute("aria-label",d?"Ganti ke mode terang":"Ganti ke mode gelap");tb.title=tb.getAttribute("aria-label")}
+  tb.onclick=function(){var n=isDark()?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()};
+  paint();
+  var mb=$("mb"),m=$("menu");
+  mb.onclick=function(){var o=m.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕":"☰"};
+  m.onclick=function(e){if(e.target.tagName==="A"){m.classList.remove("open");mb.textContent="☰";mb.setAttribute("aria-expanded","false")}};
+
+  var panels=[].slice.call(document.querySelectorAll(".panel")),links=[].slice.call(document.querySelectorAll("#menu a"));
+  var prev="";
+  function show(){
+    var n=location.hash.slice(1),ok=panels.some(function(p){return p.id===n});if(!ok)n="beranda";
+    panels.forEach(function(p){p.classList.toggle("on",p.id===n)});
+    var key=n.indexOf("rayon-")===0?"beranda":n;links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+key)});
+    var rs=$("rayon-sec");if(n==="beranda"&&prev.indexOf("rayon-")===0&&rs){rs.scrollIntoView()}else{window.scrollTo(0,0)}
+    prev=n;
+  }
+  window.addEventListener("hashchange",show);show();
+})();
+</script>
+</body>
+</html>
